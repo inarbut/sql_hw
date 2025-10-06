@@ -1,6 +1,6 @@
 use hw_1;
 
-INSERT INTO shops (shop_street, shop_revenue) VALUES 
+INSERT INTO shops (shop_street, shop_revenue) VALUES -- basic insetions, idk what to add
 ("Dracha 6", 884238),
 ("Sichovih Strilciv 19", 32932),
 ("Mykoly Shpaka 3", 19000),
