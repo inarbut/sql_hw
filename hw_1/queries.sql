@@ -1,3 +1,22 @@
+-- I dont really get whats the point of writing one big query, as then the data would be almost meaningless.
+WITH exp_prods AS ( -- CTE
+SELECT product_name AS expensive_products FROM products WHERE product_price > 30
+) 
+SELECT s.shop_street, COUNT(p.product_id) AS product_amount FROM customers c
+LEFT JOIN orders o ON c.order_id = o.order_id
+LEFT JOIN products p ON o.product_id = p.product_id
+LEFT JOIN categories ct ON p.category_id = ct.category_id
+LEFT JOIN shops s ON p.shop_id = s.shop_id -- joining everything;
+WHERE p.product_price > (SELECT AVG(product_price) FROM products) -- subquery
+GROUP BY s.shop_street
+HAVING COUNT(p.product_id) > 1
+ORDER BY product_amount DESC
+LIMIT 3;
+
+
+
+
+
 SELECT * FROM customers c
 LEFT JOIN orders o ON c.order_id = o.order_id
 LEFT JOIN products p ON o.product_id = p.product_id
